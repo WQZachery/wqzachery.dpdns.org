@@ -1,9 +1,20 @@
+/* Motion & interaction polish follows Emil Kowalski's design-engineering skill "emil-design-eng"
+   (https://github.com/emilkowalski/skills, skills/emil-design-eng + review-animations/STANDARDS.md, MIT License, (c) 2026 Emil Kowalski).
+   Principles applied: strong custom ease-out for enter/exit, ease-in-out for on-screen movement, ease for color; UI motion ≤300 ms
+   (drawers/modals/toasts are the exceptions); exit faster than enter; press = scale(.97); never scale(0); origin-aware popovers;
+   hover motion only on (hover:hover) and (pointer:fine); transitions (interruptible) over keyframes; reduced motion keeps
+   opacity/color fades and drops movement; no decorative glow, gradient text or looping decoration. */
 /* wqzachery shared design tokens + liquid glass + common states. Served by the Worker at /shared.css?v=<hash> (cached 1 year).
    Pages load this FIRST, so each page's own <style> can still tune values (e.g. --mut, --line) without changing its look. */
 :root{
   --fg:#f5f5f7;--mut:#8e8e93;--mut2:rgba(235,235,245,.6);--line:rgba(255,255,255,.08);
   --a1:#6ee7b7;--a2:#60a5fa;--a3:#a78bfa;--green:#76b900;--bad:#ffb4a8;--danger:#ff6b5a;
   --ease:cubic-bezier(.22,1,.36,1);
+  /* motion tokens (emil-design-eng) */
+  --ease-out:cubic-bezier(.23,1,.32,1);       /* enter / exit, press feedback */
+  --ease-in-out:cubic-bezier(.77,0,.175,1);   /* things moving on screen */
+  --ease-drawer:cubic-bezier(.32,.72,0,1);    /* iOS-like sheet / drawer (Vaul / Ionic) */
+  --t-press:160ms;--t-pop:200ms;--t-modal:280ms;--t-drawer:420ms;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,26 +58,26 @@ html.embed .no-embed{display:none!important}
 .wz-anp{position:relative;width:min(440px,100%);max-height:min(82dvh,640px);display:flex;flex-direction:column;border-radius:28px;outline:none;
   background:rgba(20,20,24,.78);-webkit-backdrop-filter:blur(24px) saturate(170%) brightness(1.05);backdrop-filter:blur(24px) saturate(170%) brightness(1.05);
   box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.04),0 24px 60px -12px rgba(0,0,0,.75);
-  opacity:0;transform:translateY(14px) scale(.97);transition:opacity .22s ease,transform .32s var(--ease)}
+  opacity:0;transform:translateY(10px) scale(.97);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out)}
 .wz-anp::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 48%,rgba(255,255,255,.03) 70%,rgba(255,255,255,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.wz-an.on .wz-anbd{opacity:1}.wz-an.on .wz-anp{opacity:1;transform:none}
+.wz-an.on .wz-anbd{opacity:1}.wz-an.on .wz-anp{opacity:1;transform:none;transition:opacity var(--t-modal) var(--ease-out),transform var(--t-modal) var(--ease-out)}
 .wz-anx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--fg);cursor:pointer;z-index:3}
 .wz-anx svg{width:18px;height:18px}
-.wz-anx:hover{background:rgba(255,255,255,.16)}
+@media (hover:hover) and (pointer:fine){.wz-anx:hover{background:rgba(255,255,255,.16)}}
 .wz-anh{padding:22px 64px 4px 24px}
-.wz-ank{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--a1)}
+.wz-ank{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--green)}
 .wz-anh h2{font-size:21px;line-height:1.3;font-weight:700;margin-top:4px;letter-spacing:-.01em}
 .wz-anb{overflow:auto;overscroll-behavior:contain;padding:8px 24px 6px;-webkit-overflow-scrolling:touch;outline:none}
 .wz-anb:focus-visible{box-shadow:inset 0 0 0 2px var(--a2);border-radius:12px}
 .wz-anm{display:flex;align-items:center;gap:8px;font-size:13px;color:#a1a1a6;font-variant-numeric:tabular-nums;margin:2px 0 8px}
-.wz-anv{padding:2px 8px;border-radius:999px;background:rgba(110,231,183,.14);color:#8ff0c8;font-weight:600;font-size:12px}
+.wz-anv{padding:2px 8px;border-radius:999px;background:rgba(118,185,0,.14);color:#a6d95a;font-weight:600;font-size:12px}
 .wz-ani{list-style:none;display:grid;gap:9px;margin:0 0 6px}
 .wz-ani li{position:relative;padding-left:16px;font-size:15px;line-height:1.55;color:#e5e5ea}
-.wz-ani li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--a1)}
+.wz-ani li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--green)}
 .wz-anl{list-style:none}
 .wz-anl>li{position:relative;padding:0 0 18px 20px}
 .wz-anl>li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border-radius:50%;background:#636366}
-.wz-anl>li:first-child::before{background:var(--a1);box-shadow:0 0 10px var(--a1)}
+.wz-anl>li:first-child::before{background:var(--green)}
 .wz-anl>li::after{content:"";position:absolute;left:6.5px;top:calc(.55em + 14px);bottom:2px;width:1px;background:rgba(255,255,255,.12)}
 .wz-anl>li:last-child::after{display:none}
 .wz-anl h3{font-size:16px;font-weight:650;margin:0 0 6px}
@@ -75,11 +86,33 @@ html.embed .no-embed{display:none!important}
 .wz-ana{display:flex;gap:10px;padding:12px 24px 20px;justify-content:flex-end;flex-wrap:wrap}
 .wz-ana .wz-btn{flex:1 1 0;min-width:120px}
 .wz-an1{background:#f5f5f7;color:#0b0b0d}
-.wz-an1:hover{background:#fff}
-.wz-an2:hover{background:rgba(255,255,255,.16)}
+@media (hover:hover) and (pointer:fine){.wz-an1:hover{background:#fff}.wz-an2:hover{background:rgba(255,255,255,.16)}}
 .wz-anx:focus-visible,.wz-ana .wz-btn:focus-visible,.wz-an .wz-btn:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 @media (max-width:480px){.wz-an{align-items:flex-end}.wz-anp{border-radius:26px;max-height:86dvh}.wz-anh{padding:20px 60px 4px 20px}.wz-anb{padding:8px 20px 6px}.wz-ana{padding:12px 20px 18px}}
-@media (prefers-reduced-motion:reduce){.wz-anbd,.wz-anp{transition:none}.wz-anp{transform:none}}
+@media (prefers-reduced-motion:reduce){.wz-anp,.wz-an.on .wz-anp{transform:none;transition:opacity 200ms ease}}
 @media (prefers-reduced-transparency:reduce){.wz-anp{background:#141418}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.wz-anp{background:#141418}.wz-anbd{background:rgba(0,0,0,.78)}}
 @media (prefers-contrast:more){.wz-anp{background:#0b0b0d}.wz-anm{color:#d1d1d6}}
+
+/* ---------- interaction polish (emil-design-eng): press feedback, states, entrances ---------- */
+/* every pressable control answers the finger: scale(.97) on :active, 160 ms strong ease-out; colors ease 150 ms.
+   (#newp / #toast / tab bar keep their own transforms, so they are not in this list) */
+.wz-btn,.wz-x,.wz-anx,#send,.ib,.sug button,.opts button,#mb,#new,#hsl .hi,#sheet .it,#dmback,#rc,#me,.selbar button,.crumb button,#vt button,.tabs button,.pill,.cats button,.vt button,.up .rt,.ab,#emo button{
+  transition:transform var(--t-press) var(--ease-out),background-color 150ms ease,color 150ms ease,opacity 150ms ease,box-shadow 150ms ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wz-btn:active,.wz-x:active,.wz-anx:active,#send:not(:disabled):active,.ib:active,.sug button:active,.opts button:active,#mb:active,#new:active,#hsl .hi:active,#sheet .it:active,#dmback:active,#rc:active,#me:active,.selbar button:active,.crumb button:active,#vt button:active,.tabs button:active,.pill:active,.cats button:active,.vt button:active,.up .rt:active,.ab:active,#emo button:active{transform:scale(.97)}
+.wz-btn:disabled,#send:disabled{cursor:default}
+/* text fields: calm focus state (border + 3px ring), no glow; caret in brand green */
+input,textarea{caret-color:var(--green)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea{transition:border-color 150ms ease,box-shadow 150ms ease,background-color 150ms ease}
+/* privacy sheet: slides up with the drawer curve (enter 420 ms; it is removed instantly on close = exit faster than enter) */
+#wz-pv{transition:opacity 200ms ease}
+#wz-pv .wz-pvp{transition:transform var(--t-drawer) var(--ease-drawer)}
+@starting-style{#wz-pv{opacity:0}#wz-pv .wz-pvp{transform:translateY(100%)}}
+@media (min-width:800px){#wz-pv .wz-pvp{transition:transform var(--t-modal) var(--ease-out),opacity var(--t-modal) var(--ease-out)}@starting-style{#wz-pv .wz-pvp{transform:translateY(8px) scale(.97);opacity:0}}}
+@media (hover:hover) and (pointer:fine){.wz-x:hover{background-color:rgba(255,255,255,.16)}}
+/* reduced motion: fewer and gentler, not zero — fades stay, movement goes */
+@media (prefers-reduced-motion:reduce){
+  .wz-btn:active,.wz-x:active,.wz-anx:active,#send:active,.ib:active,.sug button:active,.opts button:active,#mb:active,#new:active,#hsl .hi:active,#sheet .it:active,.pill:active,.cats button:active,.vt button:active,.ab:active,#emo button:active{transform:none}
+  #wz-pv .wz-pvp{transition:opacity 200ms ease}@starting-style{#wz-pv .wz-pvp{transform:none;opacity:0}}
+}
