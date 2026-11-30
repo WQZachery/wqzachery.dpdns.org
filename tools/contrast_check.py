@@ -68,7 +68,8 @@ def static_pairs():
     hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
     hsl = lambda h, S, l: tuple(round(x * 255) for x in colorsys.hls_to_rgb(h / 360, l, S))
     src = open(__file__.rsplit('/', 2)[0] + '/site/chat.html', encoding='utf-8').read()
-    g = _re.search(r'\.row\.mine \.bub\{background:linear-gradient\(135deg,(#[0-9a-f]{6}),(#[0-9a-f]{6})\)', src).groups()
+    m = _re.search(r'\.row\.mine \.bub\{background:linear-gradient\(135deg,(#[0-9a-f]{6}),(#[0-9a-f]{6})\)', src)
+    g = m.groups() if m else (_re.search(r'\.row\.mine \.bub\{background:(#[0-9a-f]{6})', src).group(1),) * 2   # gradient (two stops) or one solid colour
     a = _re.search(r'hsl\(\$\{hue\(id\)\} (\d+)% (\d+)%\),hsl\(\$\{\(hue\(id\)\+40\)%360\} (\d+)% (\d+)%\)', src).groups()
     at = _re.search(r'\.row\.mine \.bub \.at\{color:(#[0-9a-f]{6})', src).group(1)
     W = (255, 255, 255); bad = 0

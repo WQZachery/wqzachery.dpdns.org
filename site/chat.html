@@ -7,7 +7,7 @@
 <title>聊天室 · 吴谦</title>
 <meta name="description" content="吴谦个人网站的实时公共聊天室：匿名昵称、在线人数、私信与 @提及。">
 <link rel="canonical" href="https://wqzachery.dpdns.org/chat">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0c0a">
 <script>
 (function(){if(window.parent===window)return;var d=document.documentElement;d.classList.add('embed');
 var post=function(m){try{parent.postMessage(m,location.origin)}catch(e){}};window.__post=post;
@@ -21,19 +21,19 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 </script>
 <link rel="stylesheet" href="/shared.css?v=__V__">
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--fg:#eef0ea;--mut:#9a9d94;--line:rgba(236,240,228,.09);--a1:#76b900;--a2:#a6d94f;--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;position:relative}
+html,body{height:100%;background:#0b0c0a;overflow:hidden}
+body{font-family:var(--font);color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;position:relative}
 button{font-family:inherit}
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 8%,rgba(96,165,250,.13),transparent 70%),radial-gradient(55% 45% at 10% 30%,rgba(110,231,183,.11),transparent 70%),#000}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 0%,rgba(118,185,0,.11),transparent 70%),radial-gradient(55% 45% at 10% 30%,rgba(206,214,190,.045),transparent 70%),#0b0c0a}
 .glass{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px) saturate(170%) brightness(1.04);backdrop-filter:blur(14px) saturate(170%) brightness(1.04);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 12px rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.25)}
 header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;width:calc(100% - 28px);max-width:640px;margin:calc(env(safe-area-inset-top) + 10px) auto 6px;padding:0 6px 0 8px;border-radius:999px;position:relative;z-index:5}
 @media(max-width:480px){header{height:50px}}
 .t{display:flex;align-items:center;gap:9px;min-width:0}
-.logo{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:#001;flex:none}
+.logo{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:var(--a1);color:#0b0c0a;flex:none}
 .logo svg{width:19px;height:19px}
 .t b{font-size:15.5px;letter-spacing:-.01em;display:block;white-space:nowrap}
 #on{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);font-size:12px;cursor:pointer;padding:2px 0;white-space:nowrap;min-height:20px}
@@ -73,7 +73,7 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .meta b{font-weight:600;color:#c7c7cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .row.cont .meta{display:none}
 .bub{padding:9px 13px;border-radius:19px;font-size:15px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08);border-bottom-left-radius:6px}
-.row.mine .bub{background:linear-gradient(135deg,#1d7d60,#2f6fd6);border-bottom-left-radius:19px;border-bottom-right-radius:6px;box-shadow:none}
+.row.mine .bub{background:#2e4a0e;border-bottom-left-radius:19px;border-bottom-right-radius:6px;box-shadow:none}
 .bub.ment{box-shadow:inset 0 0 0 1.5px rgba(251,191,36,.75),0 0 18px -4px rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
 .bub code{background:rgba(0,0,0,.3);border-radius:5px;padding:1px 5px;font:13.5px ui-monospace,Menlo,monospace}
 .bub a{color:#a5f3fc;text-decoration:underline;text-underline-offset:2px}
@@ -100,7 +100,7 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .sk .av{background:rgba(255,255,255,.08);cursor:default}
 .sk i{display:block;height:36px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));background-size:200% 100%;animation:sh 1.3s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-#newp{position:absolute;left:50%;transform:translate(-50%,10px);bottom:calc(var(--fh,120px) + 10px);z-index:6;border:0;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:#04150e;background:var(--a1);box-shadow:0 8px 24px -6px rgba(110,231,183,.55);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+#newp{position:absolute;left:50%;transform:translate(-50%,10px);bottom:calc(var(--fh,120px) + 10px);z-index:6;border:0;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:#0b0c0a;background:var(--a2);box-shadow:0 10px 24px -10px rgba(2,4,0,.8);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}
 #newp.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #newp.at{background:#fbbf24;box-shadow:0 8px 24px -6px rgba(251,191,36,.55)}
 #typing{height:18px;font-size:12px;color:var(--mut);max-width:760px;margin:0 auto 4px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
