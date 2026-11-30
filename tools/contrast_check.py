@@ -68,12 +68,12 @@ def static_pairs():
     hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
     hsl = lambda h, S, l: tuple(round(x * 255) for x in colorsys.hls_to_rgb(h / 360, l, S))
     src = open(__file__.rsplit('/', 2)[0] + '/site/chat.html', encoding='utf-8').read()
-    g = _re.search(r'\.row\.mine \.bub\{background:linear-gradient\(135deg,(#[0-9a-f]{6}),(#[0-9a-f]{6})\)', src).groups()
+    g = _re.search(r'\.row\.mine \.bub\{background:(#[0-9a-f]{6});color:(#[0-9a-f]{6})', src).groups()   # solid bubble + its text colour
     a = _re.search(r'hsl\(\$\{hue\(id\)\} (\d+)% (\d+)%\),hsl\(\$\{\(hue\(id\)\+40\)%360\} (\d+)% (\d+)%\)', src).groups()
     at = _re.search(r'\.row\.mine \.bub \.at\{color:(#[0-9a-f]{6})', src).group(1)
     W = (255, 255, 255); bad = 0
-    rows = [('chat: own bubble text #fff on ' + g[0], min(r(W, hx(g[0])), r(W, hx(g[1])))),
-            ('chat: @mention ' + at + ' on own bubble', min(r(hx(at), hx(g[0])), r(hx(at), hx(g[1])))),
+    rows = [('chat: own bubble text ' + g[1] + ' on ' + g[0], r(hx(g[1]), hx(g[0]))),
+            ('chat: @mention ' + at + ' on own bubble', r(hx(at), hx(g[0]))),
             ('chat: avatar initial #fff, worst of 360 hues', min(min(r(W, hsl(h, int(a[0]) / 100, int(a[1]) / 100)), r(W, hsl((h + 40) % 360, int(a[2]) / 100, int(a[3]) / 100))) for h in range(360)))]
     print('== static pairs (live-data colours)')
     for n, v in rows:

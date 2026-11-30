@@ -23,7 +23,7 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 <style>html.embed .no-embed{display:none!important}html.embed body{padding-bottom:100px}</style>
 
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--fg:#ece8df;--mut:#9a9b94;--line:#2b2f2b;--a1:#76b900;--a2:#76b900;--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -152,6 +152,20 @@ html.embed.kb .pvn{display:none}
 #send:disabled{opacity:.35}
 #send svg{width:20px;height:20px}
 #send.stop{background:rgba(255,255,255,.85)}
+
+/* ---------- 「面板」皮肤（设计说明见 /shared.css 顶部）：墨黑底、骨白字、石墨实心面板，品牌绿只做状态与焦点 ---------- */
+body{font-family:var(--f-sans)}
+.logo{background:#141614!important;color:var(--signal)!important;box-shadow:inset 0 0 0 1px #2b2f2b;border-radius:10px!important}
+.bg{background:#000}
+.logo{font-family:var(--f-sign);font-size:16px}
+.msg.u{background:var(--fg);color:#000}
+.msg.a{background:#141614;box-shadow:inset 0 0 0 1px #2b2f2b}
+.msg.a pre{background:#000;box-shadow:inset 0 0 0 1px #2b2f2b}
+.hello h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--fg);font-size:clamp(32px,8.6vw,48px);font-weight:800;letter-spacing:-.01em}
+.sug button{border-radius:8px;background:#141614;box-shadow:inset 0 0 0 1px #2b2f2b;color:var(--fg)}
+.sug button:hover{background:#1b1e1b}
+.opts button[aria-pressed="true"]{color:#000;background:var(--signal)}
+#sheet button i{background:rgba(118,185,0,.14);border-radius:3px}
 </style>
 </head>
 <body>

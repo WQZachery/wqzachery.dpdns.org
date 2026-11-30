@@ -21,7 +21,7 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 </script>
 <link rel="stylesheet" href="/shared.css?v=__V__">
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--fg:#ece8df;--mut:#9a9b94;--line:#2b2f2b;--a1:#76b900;--a2:#76b900;--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,13 +73,13 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .meta b{font-weight:600;color:#c7c7cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .row.cont .meta{display:none}
 .bub{padding:9px 13px;border-radius:19px;font-size:15px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08);border-bottom-left-radius:6px}
-.row.mine .bub{background:linear-gradient(135deg,#1d7d60,#2f6fd6);border-bottom-left-radius:19px;border-bottom-right-radius:6px;box-shadow:none}
+.row.mine .bub{background:#ece8df;color:#000000;border-bottom-left-radius:19px;border-bottom-right-radius:6px;box-shadow:none}
 .bub.ment{box-shadow:inset 0 0 0 1.5px rgba(251,191,36,.75),0 0 18px -4px rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
 .bub code{background:rgba(0,0,0,.3);border-radius:5px;padding:1px 5px;font:13.5px ui-monospace,Menlo,monospace}
 .bub a{color:#a5f3fc;text-decoration:underline;text-underline-offset:2px}
-.row.mine .bub a{color:#fff}
+.row.mine .bub a{color:#000}
 .bub .at{color:#fcd34d;font-weight:600}
-.row.mine .bub .at{color:#fffbeb}
+.row.mine .bub .at{color:#3d5f00}
 .tick{font-size:10.5px;color:var(--mut);margin:3px 6px 0}
 .row.pend .bub{opacity:.6}
 .row.fail .bub{opacity:.6;box-shadow:inset 0 0 0 1px #f87171}
@@ -176,6 +176,13 @@ html.embed.kb .pvn{display:none}
 .an-load{font-size:13.5px;color:var(--mut);margin:0 8px 10px}
 #anb .wz-state{padding:16px 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- 「面板」皮肤（设计说明见 /shared.css 顶部）：墨黑底、骨白字、石墨实心面板，品牌绿只做状态与焦点 ---------- */
+body{font-family:var(--f-sans)}
+.logo{background:#141614!important;color:var(--signal)!important;box-shadow:inset 0 0 0 1px #2b2f2b;border-radius:10px!important}
+.bg{background:#000}
+#newp{color:#000}
+#sheet .acts2 button.pri{color:#000}
 </style>
 </head>
 <body>
