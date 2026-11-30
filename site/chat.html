@@ -21,12 +21,12 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 </script>
 <link rel="stylesheet" href="/shared.css?v=__V__">
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;position:relative}
+html,body{height:100%;background:var(--color-paper);overflow:hidden}
+body{font-family:var(--font-body);color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;position:relative}
 button{font-family:inherit}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 8%,rgba(96,165,250,.13),transparent 70%),radial-gradient(55% 45% at 10% 30%,rgba(110,231,183,.11),transparent 70%),#000}
 .glass{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px) saturate(170%) brightness(1.04);backdrop-filter:blur(14px) saturate(170%) brightness(1.04);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 12px rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.25)}
@@ -176,6 +176,24 @@ html.embed.kb .pvn{display:none}
 .an-load{font-size:13.5px;color:var(--mut);margin:0 8px 10px}
 #anb .wz-state{padding:16px 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Hallmark · Console restyle (app screen, layout kept). Tokens from /shared.css; the mint-to-blue palette, gradient text and glow washes are gone ---------- */
+body{font-family:var(--font-body)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+.bg{background:var(--color-paper)}
+header{border-radius:12px}
+.logo{border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent);border:var(--rule-hair) solid var(--color-rule-2)}
+.bub{border-radius:var(--radius-card);background:var(--color-paper-2);box-shadow:none;border:var(--rule-hair) solid var(--color-rule)}
+.row.mine .bub{background:var(--color-accent-soft);border:var(--rule-hair) solid var(--color-rule-2);border-bottom-left-radius:var(--radius-card);border-bottom-right-radius:var(--radius-card);color:var(--color-ink)}
+.bub.ment{box-shadow:none;border-color:var(--color-accent);background:var(--color-paper-2)}
+.bub code{font-family:var(--font-outlier);background:var(--color-paper-3);border-radius:4px}
+.bub a{color:var(--color-cool)}
+.row.mine .bub a{color:var(--color-ink)}
+.bub .at,.row.mine .bub .at{color:var(--color-accent)}
+.row.fail .bub{box-shadow:none;border-color:var(--color-bad)}
+.sk i{border-radius:var(--radius-card);background:var(--color-paper-2);animation:none}
+#newp{border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink)}
+#dmbar button{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule-2);color:var(--color-accent)}
 </style>
 </head>
 <body>
@@ -200,7 +218,7 @@ html.embed.kb .pvn{display:none}
   <textarea id="in" rows="1" placeholder="说点什么…" maxlength="500" aria-label="消息"></textarea>
   <button id="send" type="submit" aria-label="发送" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
   <span class="cnt" id="cnt"></span>
-  <p class="pvn">消息和 IP 会被记录，站长可见 · <button type="button" class="wz-link" data-privacy>隐私说明</button></p>
+  <p class="pvn">消息和 IP 会被记录，站长可见。<button type="button" class="wz-link" data-privacy>隐私说明</button></p>
 </form>
 <div id="sheet"><div class="pan" id="pan"></div></div>
 <div id="toast" role="alert"></div>

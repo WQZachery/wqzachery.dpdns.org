@@ -35,7 +35,7 @@ const LLMS = `# 吴谦 · Zachery Wu
 
 ## 关于作者
 - 名字：吴谦（Zachery Wu）
-- GitHub: https://github.com/WQQZachery
+- GitHub: https://github.com/WQZachery
 - 日常使用 Claude、ChatGPT、Gemini、Grok、GitHub Copilot 等 AI 与开发工具
 
 ## 技术

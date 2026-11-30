@@ -24,10 +24,10 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 
 <meta name="theme-color" content="#000000">
 <style>
-:root{--fg:#f5f5f7;--mut:#86868b;--line:rgba(255,255,255,.1);--a1:#6ee7b7;--a2:#60a5fa}
+:root{}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:#000;color:var(--fg);min-height:100vh;min-height:100svh;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--color-paper);color:var(--fg);min-height:100vh;min-height:100svh;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,rgba(110,231,183,.16),transparent 70%),radial-gradient(600px 400px at 90% 30%,rgba(96,165,250,.14),transparent 70%)}
 a{color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) max(20px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 40px) max(20px,env(safe-area-inset-left))}
@@ -147,6 +147,69 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 .more{display:flex;justify-content:center;margin:14px 0 0}.more button,#list .empty button.retry{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:rgba(255,255,255,.1);cursor:pointer}
 #list .empty.lockbox{flex-direction:column;gap:12px;text-align:center}#list .lockbox form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:360px}#list .lockbox input{flex:1 1 180px;min-height:44px;border-radius:999px;border:0;padding:0 16px;font:inherit;font-size:15px;color:var(--fg);background:rgba(255,255,255,.08);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.4)}#list .lockbox button{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:#04150e;background:var(--a1);cursor:pointer}#list .lockbox .lm{min-height:1.2em;font-size:13px;color:#ffb4a8}#list .lockbox .li{font-size:34px;line-height:1}.relock{display:flex;justify-content:flex-end;margin:0 0 10px}.relock[hidden]{display:none}
 #list .empty.errbox{flex-direction:column;gap:10px;text-align:center;color:#ffb4a8}
+
+/* ---------- Hallmark · Console restyle (app screen, layout kept). Tokens from /shared.css; the mint-to-blue palette, gradient text and glow washes are gone ---------- */
+body{font-family:var(--font-body)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+body::before{background:none}
+.gnav{border-radius:12px}
+.gnav .gb b{font-weight:500;letter-spacing:-.01em}
+.gnav .gq{font-family:var(--font-outlier);font-size:13px;color:var(--color-cool);font-variant-numeric:tabular-nums slashed-zero}
+h1{font-weight:500}
+h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.sub{color:var(--color-muted)}
+.glass{background:var(--color-paper-2);-webkit-backdrop-filter:none;backdrop-filter:none;border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-card);box-shadow:none}
+#drop{border-style:dashed;border-color:var(--color-rule-2);transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+#drop:hover{border-color:var(--color-muted)}
+#drop.over{background:var(--color-accent-soft);border-color:var(--color-accent)}
+#drop b{font-weight:500}
+#drop small{color:var(--color-muted);line-height:1.6}
+#drop:focus-within{box-shadow:none;border-color:var(--color-accent)}
+.btn{border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink);font-weight:500;min-height:44px;transition:background-color var(--dur-short) var(--ease-out)}
+.btn:hover{background:var(--color-accent-hi)}
+#bar{border-radius:0;height:2px;background:var(--color-rule)}#bar i{background:var(--color-accent)}
+#msg.err{color:var(--color-bad)}
+.bar2 h2{font-weight:500}
+.bar2 input,.rpbox input,.rpbox select,.rpbox textarea,#list .lockbox input{border-radius:var(--radius-pill)!important;background:var(--color-paper-3)!important;border:var(--rule-hair) solid var(--color-rule-2)!important;box-shadow:none!important}
+.pill{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule-2);box-shadow:none;transition:background-color var(--dur-short) var(--ease-out)}
+.pill:hover{background:var(--color-paper)}
+.cats button{border-radius:var(--radius-pill);background:transparent;border:var(--rule-hair) solid var(--color-rule);min-height:36px;color:var(--color-muted)}
+.cats button.on{color:var(--color-cool);background:var(--color-cool-soft);border-color:var(--color-rule-2);font-weight:500}
+.vt{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule)}
+.vt button{border-radius:4px}
+.vt button.on{background:var(--color-paper-3);color:var(--color-ink)}
+#list li{border-top-color:var(--color-rule)}
+#list a.d{color:var(--color-accent)}
+.ico{border-radius:var(--radius-pill);background:var(--color-paper-3);border:var(--rule-hair) solid var(--color-rule)}
+.ico.f{background:var(--color-paper-3)}
+#list.grid{gap:12px}
+#list.grid li{border-radius:var(--radius-card);background:var(--color-paper-2);box-shadow:none;border:var(--rule-hair) solid var(--color-rule);transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+#list.grid li:hover{border-color:var(--color-rule-2)}
+#list.grid li:hover{background:var(--color-paper)}
+#list.grid li:active{transform:none;background:var(--color-paper-3)}
+#list.grid li.empty{background:transparent;border:0}
+#list.grid .th,#list.grid li.fd .th{background:var(--color-paper-3)}
+#list.grid .th .ext{font-family:var(--font-outlier);font-weight:500;text-transform:none;letter-spacing:0;border-radius:4px;background:var(--color-paper-2);color:var(--color-ink-2);border:var(--rule-hair) solid var(--color-rule-2)}
+#list.grid .th .play span{background:var(--color-scrim);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tag.me{color:var(--color-accent-ink);background:var(--color-accent)}
+.crumb button:last-child{font-weight:500}
+.lnk{color:var(--color-ink);text-decoration-color:var(--color-rule-2)}
+.lnk:hover{color:var(--color-accent)}
+.filter button{color:var(--color-accent)}
+.up{border-radius:var(--radius-pill);background:var(--color-paper-2);box-shadow:none;border:var(--rule-hair) solid var(--color-rule)}
+.up .un{font-weight:500}
+.up .bar3{border-radius:0;height:2px;background:var(--color-rule)}.up .bar3 i{background:var(--color-accent)}
+.up .ux,.up .rt{border-radius:4px}
+.up.ok{color:var(--color-accent)}.up.err{color:var(--color-bad)}
+#list .empty .eu button,.rpa .ok,.up .rt{color:var(--color-accent-ink);background:var(--color-accent);border-radius:var(--radius-pill)}
+.rpbox{border-radius:var(--radius-card);background:var(--color-paper-2)!important;border:var(--rule-hair) solid var(--color-rule)}
+.rpa button,.more button,#list .empty button.retry{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule-2)}
+#pv{background:var(--color-paper-3);-webkit-backdrop-filter:none;backdrop-filter:none}
+#pv .ph a,#pv .ph button{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule-2)}
+#pv img,#pv video,#pv iframe,#pv pre{border-radius:var(--radius-card)}
+#pv pre{font-family:var(--font-outlier);background:var(--color-paper-2);color:var(--color-ink-2)}
+.terms b,.terms summary{font-weight:500}
+.btn:focus-visible,.pill:focus-visible,.cats button:focus-visible,.vt button:focus-visible,.up .rt:focus-visible,.crumb button:focus-visible{outline-color:var(--color-focus)}
 </style>
 </head>
 <body>
@@ -157,7 +220,7 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 
   <label id="drop" class="glass" for="file">
     <b>点击选择文件，或拖到这里</b>
-    <small id="limtxt">单个文件最大 2 GB · 每个网络每天最多 5 GB / 50 个 · 不支持可执行文件、安装包和脚本 · 可多选</small>
+    <small id="limtxt">单个文件最大 2 GB；每个网络每天最多 5 GB / 50 个；不支持可执行文件、安装包和脚本；可多选</small>
     <small id="dest">上传到：全部文件</small>
     <button type="button" class="btn" id="pick" aria-describedby="limtxt dest">选择文件上传</button>
     <input id="file" type="file" multiple hidden>

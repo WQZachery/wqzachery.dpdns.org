@@ -23,13 +23,13 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 <style>html.embed .no-embed{display:none!important}html.embed body{padding-bottom:100px}</style>
 
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden}
+html,body{height:100%;background:var(--color-paper);overflow:hidden}
 html.embed body{padding-bottom:0!important}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh}
+body{font-family:var(--font-body);color:var(--fg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 15% 10%,rgba(110,231,183,.13),transparent 70%),radial-gradient(55% 45% at 90% 25%,rgba(96,165,250,.13),transparent 70%),#000}
 header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;box-sizing:border-box;width:calc(100% - 28px);max-width:640px;margin:calc(env(safe-area-inset-top) + 10px) auto 6px;padding:0 7px 0 10px;border-radius:999px;position:relative;z-index:5;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px) saturate(170%) brightness(1.04);backdrop-filter:blur(14px) saturate(170%) brightness(1.04);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 12px rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.25)}
 @media(max-width:480px){header{height:50px}}
@@ -152,6 +152,30 @@ html.embed.kb .pvn{display:none}
 #send:disabled{opacity:.35}
 #send svg{width:20px;height:20px}
 #send.stop{background:rgba(255,255,255,.85)}
+
+/* ---------- Hallmark · Console restyle (app screen, layout kept). Tokens from /shared.css; the mint-to-blue palette, gradient text and glow washes are gone ---------- */
+body{font-family:var(--font-body)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+.bg{background:var(--color-paper)}
+header{border-radius:12px}
+.logo{border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent);border:var(--rule-hair) solid var(--color-rule-2);font-weight:500}
+header b{font-weight:500}
+.pill{border-radius:var(--radius-pill);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule-2);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.msg{border-radius:var(--radius-card)}
+.msg.u{background:var(--color-accent-soft);border:var(--rule-hair) solid var(--color-rule-2);border-bottom-right-radius:var(--radius-card);color:var(--color-ink)}
+.msg.a{background:var(--color-paper-2);box-shadow:none;border:var(--rule-hair) solid var(--color-rule);border-bottom-left-radius:var(--radius-card)}
+.msg.e{color:var(--color-bad)}
+.msg.a code{font-family:var(--font-outlier);background:var(--color-paper-3);border-radius:4px}
+.msg.a pre{background:var(--color-paper-3);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-pill)}
+.hello h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--color-ink);font-weight:500}
+.hello p{color:var(--color-muted)}
+.sug button{border-radius:var(--radius-pill);background:var(--color-paper-2);box-shadow:none;border:var(--rule-hair) solid var(--color-rule-2);min-height:44px;transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.sug button:hover{background:var(--color-paper);border-color:var(--color-muted)}
+.box{border-radius:12px;background:var(--color-paper-2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:var(--rule-hair) solid var(--color-rule-2)}
+.box:focus-within{border-color:var(--color-accent)}
+.opts button{border-radius:var(--radius-pill);background:transparent;box-shadow:none;border:var(--rule-hair) solid var(--color-rule);font-weight:500}
+.opts button[aria-pressed="true"]{color:var(--color-cool);background:var(--color-cool-soft);border-color:var(--color-rule-2)}
+.opts .seg{border-radius:var(--radius-pill);background:transparent;box-shadow:none;border:var(--rule-hair) solid var(--color-rule)}
 </style>
 </head>
 <body>
@@ -171,7 +195,7 @@ html.embed.kb .pvn{display:none}
   <div class="box"><textarea id="in" rows="1" placeholder="给 GPT-6 Astra 发消息" maxlength="4000" enterkeyhint="send" aria-label="输入消息"></textarea>
   <button id="send" type="submit" aria-label="发送" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
   <p id="sv" class="sv" role="alert" hidden></p>
-  <p class="pvn">GPT-6 Astra 是本站助手名，非 OpenAI 产品，由第三方模型生成、可能自动切换，内容可能有误 · 对话会被站长记录并保存在本机 · <button type="button" class="wz-link" data-privacy>隐私说明</button></p>
+  <p class="pvn">GPT-6 Astra 是本站助手名，非 OpenAI 产品，由第三方模型生成、可能自动切换，内容可能有误。对话会被站长记录并保存在本机。<button type="button" class="wz-link" data-privacy>隐私说明</button></p>
 </form>
 <script src="/marked.js?v=__V__"></script>
 <script>
