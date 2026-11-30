@@ -23,7 +23,7 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 <style>html.embed .no-embed{display:none!important}html.embed body{padding-bottom:100px}</style>
 
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--line:rgba(255,255,255,.09);--a1:#6ee7b7;--a2:#60a5fa;--pb:calc(env(safe-area-inset-bottom) + 12px)}
+:root{--fg:#f5f5f7;--sec:#a1a1a6;--mut:#8e8e93;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--card:#111113;--raise:#19191c;--a1:#76b900;--a2:#d1d1d6;--pb:calc(env(safe-area-inset-bottom) + 12px)}
 html.embed{--pb:100px}
 html.embed.kb{--pb:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -88,10 +88,10 @@ html.embed.kb .pvn{display:none}
 #mb svg{width:12px;height:12px}
 #sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.35)}
 #sheet.on{display:block}
-#sheet .pan{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 64px);width:min(360px,calc(100vw - 24px));padding:8px;border-radius:24px;background:rgba(30,30,34,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.5),inset -1px -1px 1px -.5px rgba(255,255,255,.18),0 20px 50px -10px rgba(0,0,0,.7);transform-origin:20% 0;animation:pop .32s cubic-bezier(.3,1.4,.5,1)}
+#sheet .pan{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 64px);width:min(360px,calc(100vw - 24px));padding:8px;border-radius:24px;background:rgba(30,30,34,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.5),inset -1px -1px 1px -.5px rgba(255,255,255,.18),0 20px 50px -10px rgba(0,0,0,.7);transform-origin:20% 0;animation:pop .32s cubic-bezier(.22,1,.36,1)}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(-8px)}}
 #sheet .pan{max-height:calc(100dvh - env(safe-area-inset-top) - 64px - max(16px,env(safe-area-inset-bottom)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#sheet .lv{animation:lvin .26s cubic-bezier(.3,1.2,.5,1)}#sheet .lv.back{animation-name:lvback}
+#sheet .lv{animation:lvin .26s cubic-bezier(.22,1,.36,1)}#sheet .lv.back{animation-name:lvback}
 @keyframes lvin{from{opacity:0;transform:translateX(18px)}}@keyframes lvback{from{opacity:0;transform:translateX(-18px)}}
 #sheet .hd{display:flex;align-items:center;gap:6px;padding:4px 4px 8px;position:sticky;top:-8px;z-index:1;background:inherit}
 #sheet .hd button.bk{width:auto;padding:8px 10px;color:var(--a1);font-size:14px;gap:2px}
@@ -109,7 +109,7 @@ html.embed.kb .pvn{display:none}
 .hb{display:flex;gap:6px;flex:none}
 #hs{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.35)}
 #hs.on{display:block}
-#hs .pan{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 64px);width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - 80px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border-radius:24px;background:rgba(30,30,34,.9);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.5),inset -1px -1px 1px -.5px rgba(255,255,255,.18),0 20px 50px -10px rgba(0,0,0,.7);transform-origin:80% 0;animation:pop .32s cubic-bezier(.3,1.4,.5,1)}
+#hs .pan{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 64px);width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - 80px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border-radius:24px;background:rgba(30,30,34,.9);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.5),inset -1px -1px 1px -.5px rgba(255,255,255,.18),0 20px 50px -10px rgba(0,0,0,.7);transform-origin:80% 0;animation:pop .32s cubic-bezier(.22,1,.36,1)}
 #hs .hh{display:flex;align-items:center;gap:6px;padding:2px 2px 8px}#hs .hh strong{flex:1;font-size:15px;padding-left:6px}
 #hsl{list-style:none;display:flex;flex-direction:column;gap:2px}
 #hsl li{display:flex;align-items:center;gap:4px;border-radius:16px}#hsl li.on{background:rgba(255,255,255,.09)}
@@ -152,6 +152,30 @@ html.embed.kb .pvn{display:none}
 #send:disabled{opacity:.35}
 #send svg{width:20px;height:20px}
 #send.stop{background:rgba(255,255,255,.85)}
+
+/* ---------- unslop pass: no colour washes or gradient text, flat mark, neutral bubbles, brand green only for selection ---------- */
+.bg{background:#000}
+.logo{background:var(--raise);box-shadow:inset 0 0 0 1px var(--line2);color:var(--a1);font-weight:600}
+.msg.u{background:#2a2a2e}
+.msg.a{background:var(--raise);box-shadow:inset 0 0 0 1px var(--line)}
+.hello h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--fg);font-weight:600}
+.hello p{color:var(--sec)}
+.sug button{border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);transition:background-color .15s cubic-bezier(.22,1,.36,1)}
+.sug button:hover{background:var(--raise)}
+.opts button{font-weight:500;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.opts button[aria-pressed="true"]{color:#000;background:var(--a1);box-shadow:none}
+.opts .seg{border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.opts .seg button{border-radius:8px}
+.opts .seg button[aria-checked="true"]{background:#2a2a2e}
+.box{border-radius:16px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--line2)}
+.src a{border-radius:8px}.src a b{font-weight:500;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+#sheet .cat .ic{border-radius:8px;background:var(--raise);color:var(--sec);font-size:15px}
+#sheet button{border-radius:10px}
+#sheet button i{border-radius:6px;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--sec)}
+#hsl li,#hsl .hi{border-radius:10px}#hsl .hi b{font-weight:500}
+.ab{font-weight:500;border-radius:8px}
+.cpb{font-weight:500}
+.msg.a.md h1,.msg.a.md h2,.msg.a.md h3,.msg.a.md h4,.msg.a.md h5,.msg.a.md h6{font-weight:600}
 </style>
 </head>
 <body>
@@ -187,7 +211,7 @@ const opts=()=>{$('#web').setAttribute('aria-pressed',web);document.querySelecto
 $('#web').onclick=()=>{web=!web;localStorage.setItem('aiWeb',web?'1':'0');opts()};
 $('#eff').onclick=e=>{const b=e.target.closest('button');if(!b)return;effort=b.dataset.e;localStorage.setItem('aiEffort',effort);opts()};opts();
 function showModel(){const m=cur();$('#mn').textContent=m.name;inp.placeholder='给 '+m.name+' 发消息';const h=inner.querySelector('.hello p');if(h)h.textContent='我是 '+m.name+'，'+m.desc+'。'}
-const CATS=[['推荐','✦','默认与不限次数'],['旗舰','◆','参数最大、推理最强'],['编程','⌘','写代码、改 Bug'],['国产','中','DeepSeek · 通义千问 · 智谱']];
+const CATS=[['推荐','★','默认与不限次数'],['旗舰','◆','参数最大、推理最强'],['编程','⌘','写代码、改 Bug'],['国产','中','DeepSeek · 通义千问 · 智谱']];
 const catOf=m=>m.cat||'推荐';
 function lvCats(back){const cur=MODELS.find(m=>m.id===model);const cs=CATS.filter(c=>MODELS.some(m=>catOf(m)===c[0]));const extra=[...new Set(MODELS.map(catOf))].filter(c=>!CATS.some(x=>x[0]===c)).map(c=>[c,'•','']);$('#pan').innerHTML=`<div class="lv${back?' back':''}" role="menu" aria-label="模型分类">`+[...cs,...extra].map(([c,ic,d])=>{const n=MODELS.filter(m=>catOf(m)===c).length,on=cur&&catOf(cur)===c;return `<button class="cat${on?' on':''}" data-cat="${esc(c)}" role="menuitem" aria-haspopup="true"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${esc(c)}</b><small>${on?'当前：'+esc(cur.name):esc(d)}</small></span><span class="ct">${n} 个</span><span class="ar" aria-hidden="true">›</span></button>`}).join('')+(modelsState==='loading'?'<div class="wz-state" role="status">正在加载模型列表…</div>':modelsState==='err'?'<div class="wz-state err" role="alert">模型列表加载失败，目前只能用默认模型<button type="button" class="wz-btn" data-mretry>重试</button></div>':'')+'</div>';const f=$('#pan button.on')||$('#pan button');f&&f.focus({preventScroll:true})}
 function lvModels(c){$('#pan').innerHTML=`<div class="lv" role="menu" aria-label="${esc(c)}模型"><div class="hd"><button class="bk" data-back="1" aria-label="返回分类">‹ 分类</button><strong>${esc(c)}</strong></div>`+MODELS.filter(m=>catOf(m)===c).map(m=>`<button data-id="${m.id}" role="menuitemradio" aria-checked="${m.id===model}" class="${m.id===model?'on':''}"><span class="ck">${m.id===model?'✓':''}</span><span class="tx"><b>${esc(m.name)}</b><small>${esc(m.desc)}</small></span><i>${esc(m.tag)}</i></button>`).join('')+'</div>';$('#pan').scrollTop=0;const f=$('#pan button[data-id].on')||$('#pan button[data-id]');f&&f.focus({preventScroll:true})}
@@ -244,7 +268,7 @@ function writeDB(d){d.list.sort((a,b)=>b.updated-a.updated);if(d.list.length>MAX
    if(full&&others.length){d.list.splice(d.list.indexOf(others[others.length-1]),1);continue}
    return full?'浏览器存储空间已满':'浏览器禁止了本地存储'}}}
 function setSave(ok,why){saveOk=ok;const el=$('#sv');if(ok){el.hidden=true;el.textContent='';return}
- el.hidden=false;el.textContent='⚠ 这段对话没能保存到本机'+(why?'（'+why+'）':'')+'，关闭或刷新页面后会丢失。'}
+ el.hidden=false;el.textContent='这段对话没能保存到本机'+(why?'（'+why+'）':'')+'，关闭或刷新页面后会丢失。'}
 /* save the open conversation (merge: re-read first so other tabs' sessions are kept) */
 function persist(extra){if(!cv)return;const msgs=extra?cv.msgs.concat(extra):cv.msgs;
  let why='';

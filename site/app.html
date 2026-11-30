@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="/shared.css?v=__V__">
 <style>
-:root{--fg:#f5f5f7;--mut:#8e8e93;--tint:#7cf0c2;--bar-h:62px;--bar-w:min(420px,calc(100vw - 42px))}
+:root{--fg:#f5f5f7;--mut:#8e8e93;--tint:#76b900;--bar-h:62px;--bar-w:min(420px,calc(100vw - 42px))}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
@@ -80,7 +80,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","M
 @media (prefers-reduced-transparency:reduce){#glass.lg,#glass.lg.lens{--lg-bg:rgba(28,28,32,.94)}}
 @media (min-width:900px){:root{--bar-h:60px;--bar-w:400px}}
 .it{position:relative}
-.bd{position:absolute;top:5px;left:calc(50% + 8px);min-width:8px;height:8px;border-radius:999px;background:#ff453a;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 8px rgba(255,69,58,.7)}
+.bd{position:absolute;top:5px;left:calc(50% + 8px);min-width:8px;height:8px;border-radius:999px;background:#ff453a;box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
 .bd[hidden]{display:none}
 @media (prefers-contrast:more){#glass.lg{--lg-bg:rgba(20,20,24,.9)}.it{color:#fff}}
 </style>
@@ -100,7 +100,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","M
   <div class="row" id="row" role="tablist">
     <button class="it" role="tab" data-i="0"><svg viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a.9.9 0 0 1-.9.9h-4.8v-6.1H9.2v6.1H4.4a.9.9 0 0 1-.9-.9z"/></svg>主页</button>
     <button class="it" role="tab" data-i="1"><svg viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M12 15.5v-6m-2.6 2.5L12 9.4l2.6 2.6"/></svg>网盘</button>
-    <button class="it" role="tab" data-i="2"><svg viewBox="0 0 24 24"><path d="M11 3.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z"/><path d="M18.2 14.6c.25 1.8 1.2 2.75 3 3-1.8.25-2.75 1.2-3 3-.25-1.8-1.2-2.75-3-3 1.8-.25 2.75-1.2 3-3z"/></svg>AI</button>
+    <button class="it" role="tab" data-i="2"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13.5v1M15 13.5v1"/></svg>AI</button>
     <button class="it" role="tab" data-i="3"><svg viewBox="0 0 24 24"><path d="M20 11.4a7.6 7.6 0 0 1-11.2 6.7L4 19.6l1.45-4.35A7.6 7.6 0 1 1 20 11.4z"/><path d="M8.6 11.5h.01M12 11.5h.01M15.4 11.5h.01" stroke-width="2.4"/></svg>聊天<span class="bd" hidden></span></button>
   </div>
   <div id="lens" aria-hidden="true"><div id="mag" inert></div></div>

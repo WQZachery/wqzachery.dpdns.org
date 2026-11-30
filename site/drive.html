@@ -24,7 +24,7 @@ document.addEventListener('focusout',function(e){if(touch&&e.target.matches&&e.t
 
 <meta name="theme-color" content="#000000">
 <style>
-:root{--fg:#f5f5f7;--mut:#86868b;--line:rgba(255,255,255,.1);--a1:#6ee7b7;--a2:#60a5fa}
+:root{--fg:#f5f5f7;--sec:#a1a1a6;--mut:#86868b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--card:#111113;--raise:#19191c;--a1:#76b900;--a2:#d1d1d6;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:#000;color:var(--fg);min-height:100vh;min-height:100svh;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -78,7 +78,7 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 .vt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
 /* grid view (like Google Drive / Baidu Netdisk) */
 #list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;overflow:visible}
-#list.grid li{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.3),inset -1px -1px 1px -.5px rgba(255,255,255,.08);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s;position:relative}
+#list.grid li{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.3),inset -1px -1px 1px -.5px rgba(255,255,255,.08);cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s;position:relative}
 #list.grid li:active{transform:scale(.96)}
 #list.grid li.empty{grid-column:1/-1;padding:30px;background:none;box-shadow:none;align-items:center}
 #list.grid .th{aspect-ratio:1;display:grid;place-items:center;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
@@ -147,6 +147,51 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 .more{display:flex;justify-content:center;margin:14px 0 0}.more button,#list .empty button.retry{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:rgba(255,255,255,.1);cursor:pointer}
 #list .empty.lockbox{flex-direction:column;gap:12px;text-align:center}#list .lockbox form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:360px}#list .lockbox input{flex:1 1 180px;min-height:44px;border-radius:999px;border:0;padding:0 16px;font:inherit;font-size:15px;color:var(--fg);background:rgba(255,255,255,.08);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.4)}#list .lockbox button{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:#04150e;background:var(--a1);cursor:pointer}#list .lockbox .lm{min-height:1.2em;font-size:13px;color:#ffb4a8}#list .lockbox .li{font-size:34px;line-height:1}.relock{display:flex;justify-content:flex-end;margin:0 0 10px}.relock[hidden]{display:none}
 #list .empty.errbox{flex-direction:column;gap:10px;text-align:center;color:#ffb4a8}
+
+/* ---------- unslop pass: quiet neutral surfaces, brand green as the only accent, line icons, no glows or washes ---------- */
+body::before{content:none}
+h1{font-weight:600;letter-spacing:-.02em}
+h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.sub{color:var(--sec)}
+.glass{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.rpbox.glass{background:#141416!important;border-color:var(--line2)}
+#drop{transition:background-color .15s var(--ease)}
+#drop:hover{background:#141416}
+#drop.over{background:rgba(118,185,0,.08)}
+#drop b{font-weight:500}
+#drop:focus-within{box-shadow:inset 0 0 0 1px rgba(118,185,0,.6)}
+.btn{border-radius:10px;font-weight:500;min-height:44px;padding:0 20px;line-height:44px}
+#bar i,.up .bar3 i{background:var(--a1)}
+.bar2 h2{font-weight:500}
+.bar2 input{border-radius:10px;background:var(--raise)}
+.pill{border-radius:10px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:6px}
+.pill:hover{background:#202024}
+.cats button{border-radius:8px;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.cats button.on{color:#000;background:var(--fg);box-shadow:none;font-weight:500}
+.vt{border-radius:10px;background:var(--raise)}.vt button{border-radius:8px}.vt button.on{background:#2a2a2e}
+.vt svg{stroke-width:1.5}
+.fi{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{width:36px;height:36px;border-radius:8px;background:var(--raise);color:var(--sec)}
+.ico.f{background:var(--raise)}
+#list li.fd:hover{background:#141416}
+#list a.d{color:var(--fg)}
+#list.grid li{border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .15s var(--ease),background-color .15s var(--ease)}
+#list.grid li:active{transform:scale(.98)}
+#list.grid .th{background:#0b0b0c;color:var(--mut)}
+#list.grid li.fd .th{background:#0b0b0c}
+#list.grid .th .big .fi{width:40px;height:40px;stroke-width:1.25}
+#list.grid li.fd .th .big .fi{width:48px;height:48px}
+#list.grid .th .ext{font-weight:500;letter-spacing:0;background:rgba(0,0,0,.7);box-shadow:inset 0 0 0 1px var(--line)}
+#list .empty .eu button,.up .rt,.rpa .ok{color:#000}
+#list .lockbox .li{color:var(--mut)}#list .lockbox .li .fi{width:32px;height:32px}
+#list .lockbox input{border-radius:10px}
+.up{border-radius:12px}
+.up .ux,.up .rt,#list .empty .eu button,.more button,#list .empty button.retry,.rpa button{border-radius:8px;font-weight:500}
+.rpbox{border-radius:16px}
+.rpbox input,.rpbox select,.rpbox textarea{border-radius:10px}
+#pv .ph a,#pv .ph button{border-radius:10px}
+.gnav .gq{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+.terms summary{font-weight:500}
 </style>
 </head>
 <body>
@@ -169,7 +214,7 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 
   <div class="bar2"><h2 id="h2">全部文件</h2><div class="tools"><input id="q" type="search" placeholder="搜索" aria-label="搜索文件"><button type="button" class="pill" id="mk" aria-haspopup="dialog">＋ 文件夹</button></div></div>
   <div class="crumb" id="crumb"></div>
-  <div class="relock" id="relock" hidden><button type="button" class="pill" id="relockb">🔒 重新上锁</button></div>
+  <div class="relock" id="relock" hidden><button type="button" class="pill" id="relockb"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>重新上锁</button></div>
   <div class="vbar"><div class="cats" id="cats"><button data-c="" class="on">全部</button><button data-c="img">图片</button><button data-c="video">视频</button><button data-c="audio">音频</button><button data-c="doc">文档</button><button data-c="other">其他</button></div>
    <div class="vt" id="vt"><button data-v="grid" aria-label="网格"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button data-v="list" aria-label="列表"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div></div>
   <div class="filter" id="filter"></div>
@@ -233,18 +278,23 @@ const countIn=d=>files.filter(f=>f.dir===d||f.dir.startsWith(d+'/')).length;
 function crumb(){const parts=cwd?cwd.split('/'):[];let h=`<button data-d="">全部文件</button>`,acc='';for(const p of parts){acc=acc?acc+'/'+p:p;h+=`<span>›</span><button data-d="${esc(acc)}">${esc(p)}</button>`}
  $('#crumb').innerHTML=parts.length?h:'';$('#h2').textContent=parts.length?parts[parts.length-1]:'全部文件';$('#dest').textContent='上传到：'+(cwd||'全部文件')}
 function tagHtml(f){if(!f.tag)return'';return f.mine?`<span class="tag me" data-tag="${f.tag}" title="你上传的">我</span>`:`<span class="tag" style="--h:${f.hue}" data-tag="${f.tag}" title="同一来源 IP 上传的文件有相同标记">${f.tag}</span>`}
-const ICON={img:'🖼️',video:'🎬',audio:'🎵',pdf:'📕',text:'📄'};
+const SV=p=>'<svg class="fi" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const IC={img:SV('<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.75"/><path d="m20.5 15-4-4L6 20.5"/>'),video:SV('<rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="m16 10.5 5.5-3v9l-5.5-3"/>'),audio:SV('<path d="M9 18V5.5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/>'),
+ doc:SV('<path d="M14 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9z"/><path d="M14 3.5V9h5.5M8.5 13h7M8.5 16.5h4.5"/>'),file:SV('<path d="M14 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9z"/><path d="M14 3.5V9h5.5"/>'),
+ pack:SV('<path d="M20.5 7.5 12 3 3.5 7.5v9L12 21l8.5-4.5z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>'),app:SV('<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M4 9h16"/>'),
+ folder:SV('<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'),lock:SV('<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/>'),back:SV('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')};
+const ICON={img:IC.img,video:IC.video,audio:IC.audio,pdf:IC.doc,text:IC.doc};
 const DOC='doc docx xls xlsx ppt pptx pdf txt md csv key pages numbers rtf epub';
 const catOf=n=>{const k=kindOf(n),e=ext(n);if(k==='img'||k==='video'||k==='audio')return k;if(k==='pdf'||k==='text'||DOC.split(' ').includes(e))return 'doc';return 'other'};
-const bigIcon=n=>{const e=ext(n);return ICON[kindOf(n)]||({zip:'🗜️',rar:'🗜️','7z':'🗜️',gz:'🗜️',apk:'🤖',exe:'🪟',dmg:'💿',iso:'💿',doc:'📘',docx:'📘',xls:'📗',xlsx:'📗',ppt:'📙',pptx:'📙'}[e])||'📦'};
+const bigIcon=n=>{const e=ext(n);return ICON[kindOf(n)]||({zip:IC.pack,rar:IC.pack,'7z':IC.pack,gz:IC.pack,apk:IC.app,exe:IC.app,dmg:IC.app,iso:IC.app,doc:IC.doc,docx:IC.doc,xls:IC.doc,xlsx:IC.doc,ppt:IC.doc,pptx:IC.doc}[e])||IC.file};
 function fileTile(f,showDir){const k=kindOf(f.name),u='/api/files/raw/'+enc(f.path);let th;
  if(k==='img'&&ext(f.name)!=='heic')th=`<img loading="lazy" decoding="async" src="${u}" alt="">`;
  else if(k==='video')th=`<video preload="none" muted playsinline data-src="${u}#t=0.1"></video><div class="play"><span>▶</span></div>`;
  else th=`<span class="big">${bigIcon(f.name)}</span>`;
  return `<li class="${k?'':'dl-only'}" data-p="${esc(f.path)}"><div class="th">${th}<span class="ext">${esc(ext(f.name).slice(0,5)||'file')}</span></div><div class="meta"><b title="${esc(f.name)}">${esc(f.name)}</b><small>${showDir&&f.dir?esc(f.dir)+' · ':''}${fmt(f.size)}</small>${tagHtml(f)}</div></li>`}
-const fsub=d=>isLk(d)&&!unlocked?'已上锁':countIn(d)+' 个文件',fico=d=>isLk(d)&&!unlocked?'🔒':'📁';
-function folderTile(d,label,sub){return `<li class="fd" data-d="${esc(d)}"><div class="th"><span class="big">${label==='..'?'↩︎':fico(d)}</span></div><div class="meta"><b>${label==='..'?'返回上一级':esc(label)}</b><small>${sub}</small></div></li>`}
-function fileRow(f,showDir){if(view==='grid')return fileTile(f,showDir);return `<li><div class="ico">${{img:'🖼️',video:'🎬',audio:'🎵',pdf:'📕',text:'📄'}[kindOf(f.name)]||'📦'}</div><div class="n"><b title="${esc(f.name)}">${esc(f.name)}</b><small>${showDir&&f.dir?'📁 '+esc(f.dir)+' · ':''}${fmt(f.size)}${f.date?' · '+new Date(f.date).toLocaleDateString():''}</small>${tagHtml(f)}</div><div class="acts">${kindOf(f.name)?`<button class="v" data-p="${esc(f.path)}">查看</button>`:''}<a class="d" href="/api/files/raw/${enc(f.path)}?dl=1" data-p="${esc(f.path)}">下载</a><button class="rp" data-p="${esc(f.path)}" aria-label="举报 ${esc(f.name)}">举报</button></div></li>`}
+const fsub=d=>isLk(d)&&!unlocked?'已上锁':countIn(d)+' 个文件',fico=d=>isLk(d)&&!unlocked?IC.lock:IC.folder;
+function folderTile(d,label,sub){return `<li class="fd" data-d="${esc(d)}"><div class="th"><span class="big">${label==='..'?IC.back:fico(d)}</span></div><div class="meta"><b>${label==='..'?'返回上一级':esc(label)}</b><small>${sub}</small></div></li>`}
+function fileRow(f,showDir){if(view==='grid')return fileTile(f,showDir);return `<li><div class="ico">${ICON[kindOf(f.name)]||IC.file}</div><div class="n"><b title="${esc(f.name)}">${esc(f.name)}</b><small>${showDir&&f.dir?esc(f.dir)+' · ':''}${fmt(f.size)}${f.date?' · '+new Date(f.date).toLocaleDateString():''}</small>${tagHtml(f)}</div><div class="acts">${kindOf(f.name)?`<button class="v" data-p="${esc(f.path)}">查看</button>`:''}<a class="d" href="/api/files/raw/${enc(f.path)}?dl=1" data-p="${esc(f.path)}">下载</a><button class="rp" data-p="${esc(f.path)}" aria-label="举报 ${esc(f.name)}">举报</button></div></li>`}
 /* 60 files per page; "显示更多" appends the next 60 */
 let pageKey='';function page(v){const k=cwd+'|'+cat+'|'+tagF+'|'+$('#q').value;if(k!==pageKey){pageKey=k;shown=60}const m=$('#more'),left=v.length-shown;m.innerHTML=left>0?`<button type="button" id="moreb">显示更多（还有 ${left} 个）</button>`:'';return v.slice(0,shown)}
 $('#more').onclick=e=>{if(e.target.id==='moreb'){shown+=60;render()}};
@@ -255,12 +305,12 @@ function render(){crumb();const q=$('#q').value.trim().toLowerCase(),L=$('#list'
  const fl=$('#filter');if(tagF){const f0=files.find(f=>f.tag===tagF);fl.innerHTML=`只看来源 ${f0&&f0.mine?'「我」':tagF} 上传的文件 · <button id="clr">显示全部</button>`;fl.classList.add('on')}else fl.classList.remove('on');
  if(q||tagF||cat){const v=files.filter(f=>(!q||f.name.toLowerCase().includes(q)||f.dir.toLowerCase().includes(q))&&(!tagF||f.tag===tagF)&&(!cat||catOf(f.name)===cat));
   const fd=q?folders.filter(x=>x.toLowerCase().includes(q)):[];
-  L.innerHTML=(fd.map(d=>view==='grid'?folderTile(d,d.split('/').pop(),countIn(d)+' 个文件'):`<li class="fd" data-d="${esc(d)}"><div class="ico f">📁</div><div class="n"><b>${esc(d.split('/').pop())}</b><small>${esc(d)} · ${countIn(d)} 个文件</small></div></li>`).join('')+page(v).map(f=>fileRow(f,true)).join(''))||'<li class="empty">没有匹配的文件</li>';return}
+  L.innerHTML=(fd.map(d=>view==='grid'?folderTile(d,d.split('/').pop(),countIn(d)+' 个文件'):`<li class="fd" data-d="${esc(d)}"><div class="ico f">${IC.folder}</div><div class="n"><b>${esc(d.split('/').pop())}</b><small>${esc(d)} · ${countIn(d)} 个文件</small></div></li>`).join('')+page(v).map(f=>fileRow(f,true)).join(''))||'<li class="empty">没有匹配的文件</li>';return}
  const sub=kids(cwd),v=files.filter(f=>inDir(f,cwd));
  const G=view==='grid';
  const rl=$('#relock');if(rl)rl.hidden=!(unlocked&&isLk(cwd));
- if(isLk(cwd)&&!unlocked){$('#more').innerHTML='';L.classList.remove('grid');L.innerHTML=`<li class="empty lockbox"><span class="li" aria-hidden="true">🔒</span><b>这个文件夹已上锁</b><span>输入密码后才能查看和上传</span><form id="ulf"><input id="ulk" type="password" autocomplete="current-password" placeholder="密码" aria-label="文件夹密码" required><button type="submit" id="uls">解锁</button></form><span class="lm" id="ulm" role="alert"></span><button type="button" class="retry" data-d="${esc(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'')}" data-back>返回上一级</button></li>`;return}
- const up=cwd&&G?folderTile(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'','..',''):cwd?`<li class="fd" data-d="${esc(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'')}"><div class="ico">↩︎</div><div class="n"><b>返回上一级</b></div></li>`:'';
+ if(isLk(cwd)&&!unlocked){$('#more').innerHTML='';L.classList.remove('grid');L.innerHTML=`<li class="empty lockbox"><span class="li" aria-hidden="true">${IC.lock}</span><b>这个文件夹已上锁</b><span>输入密码后才能查看和上传</span><form id="ulf"><input id="ulk" type="password" autocomplete="current-password" placeholder="密码" aria-label="文件夹密码" required><button type="submit" id="uls">解锁</button></form><span class="lm" id="ulm" role="alert"></span><button type="button" class="retry" data-d="${esc(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'')}" data-back>返回上一级</button></li>`;return}
+ const up=cwd&&G?folderTile(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'','..',''):cwd?`<li class="fd" data-d="${esc(cwd.includes('/')?cwd.slice(0,cwd.lastIndexOf('/')):'')}"><div class="ico">${IC.back}</div><div class="n"><b>返回上一级</b></div></li>`:'';
  const h=sub.map(d=>G?folderTile(d,d.split('/').pop(),fsub(d)):`<li class="fd" data-d="${esc(d)}"><div class="ico f">${fico(d)}</div><div class="n"><b>${esc(d.split('/').pop())}</b><small>${fsub(d)}</small></div></li>`).join('')+page(v).map(f=>fileRow(f,false)).join('');
  L.innerHTML=up+(h||'<li class="empty"><div class="eu"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><path d="M12 15.5v-5M9.5 13l2.5-2.5 2.5 2.5"/></svg><span>'+(q?'没有找到匹配的文件':cwd?'这个文件夹还是空的':'还没有文件')+'</span>'+(q?'':'<button type="button" data-pick>上传文件到这里</button>')+'</div></li>')}
 function cd(d,pop){if(!pop&&d!==cwd)history.pushState({cwd:d,pv:0},'');cwd=d;sessionStorage.setItem('cwd',d);$('#q').value='';render();window.scrollTo({top:Math.max(0,$('.bar2').offsetTop-20),behavior:'smooth'})}
@@ -410,7 +460,7 @@ rp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close
 $('#rpf').onsubmit=async e=>{e.preventDefault();const m=$('#rpm');if(!$('#rpr').value){m.textContent='请选择举报原因';return}
  $('#rps').disabled=true;m.className='rpm';m.textContent='提交中…';
  try{const r=await api('/api/report',{path:rpf.path,reason:$('#rpr').value,note:$('#rpo').value});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'提交失败');
-  m.className='rpm ok';m.textContent='已收到举报，谢谢！站长会尽快处理。';setTimeout(closeRp,1400)}
+  m.className='rpm ok';m.textContent='已收到举报，站长会尽快处理。';setTimeout(closeRp,1400)}
  catch(err){m.textContent=err.message;$('#rps').disabled=false}};
 load();
 })();
